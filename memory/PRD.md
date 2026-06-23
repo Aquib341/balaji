@@ -53,3 +53,13 @@ Premium semantic website for BALAJI FOOD PRODUCTS (savory snacks manufacturer, R
 - Deploy + share URL with client
 - Capture real production-floor video to replace cinematic placeholder
 - Confirm pricing with proprietor and adjust `/app/frontend/src/lib/data.js`
+
+## Iteration 2 (2026-02) — Admin + Orders + Email
+- **Removed**: floating pack images that overlapped hero text → replaced with ambient red/gold radial glows. Hero CTA now points to /order.
+- **Added JWT auth**: single admin (auto-seeded `admin@balajifoodproducts.com` / `Balaji@1999`). HttpOnly cookie + Bearer fallback. Endpoints: POST /api/auth/login, /api/auth/logout, GET /api/auth/me.
+- **Bill Generator** moved out of public navigation into `/admin` (Bill Generator tab). Public users no longer see it.
+- **Public Place Order** flow at `/order`: cart-style multi-product selection, customer + delivery address, posts to /api/orders, shows confirmation with order ID.
+- **Admin Dashboard** at `/admin` (protected): stats (orders/revenue/pending/products), Orders tab (list with status select: new/confirmed/shipped/delivered/cancelled), Products tab (add/edit/delete with image, accent, retail/wholesale, flavor notes), Bill Generator tab embedded.
+- **Products migrated** to MongoDB with seed-on-startup. Frontend now reads `/api/products` everywhere.
+- **Order email via Resend**: ready & wired (HTML template, async non-blocking via asyncio.to_thread). Currently NO-OP because `RESEND_API_KEY` is empty in `.env`. **To enable**: add a key from resend.com to `/app/backend/.env` and `sudo supervisorctl restart backend`.
+- Test report: `/app/test_reports/iteration_2.json` — all 9 backend tests + frontend flows PASS, 0 issues.
