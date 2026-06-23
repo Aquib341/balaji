@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X } from "lucide-react";
-import { HERO_VIDEO, PACK_IMAGES } from "../lib/data";
+import { PACK_IMAGES } from "../lib/data";
+
+const NEW_VIDEO = "https://customer-assets.emergentagent.com/job_balaji-namkeen/artifacts/mrqfi40q_add_some_senamatic_motion_and%20%281%29.mp4";
 
 const TILES = [
-  { type: "video", src: HERO_VIDEO, title: "Inside the Mill", caption: "Live production cinematic" },
+  { type: "video", src: NEW_VIDEO, title: "Inside the Mill", caption: "Live production cinematic" },
   { type: "image", src: PACK_IMAGES.specialJhal, title: "Special Jhal", caption: "Signature heat blend" },
   { type: "image", src: PACK_IMAGES.khattaMeethaGreen, title: "Khatta Meetha", caption: "Family pack" },
-  { type: "video", src: HERO_VIDEO, title: "Quality Floor", caption: "Hygiene-first packaging" },
   { type: "image", src: PACK_IMAGES.khattaMeethaBlue, title: "Premium Range", caption: "Distributor's choice" },
   { type: "image", src: PACK_IMAGES.khattaMeethaSmall, title: "₹5 Pack", caption: "Pocket-size crunch" },
 ];
@@ -36,7 +37,7 @@ export const ProductionGallery = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 auto-rows-[180px] md:auto-rows-[260px]">
           {TILES.map((t, i) => {
-            const span = i === 0 ? "row-span-2 col-span-2" : i === 3 ? "md:col-span-2" : "";
+            const span = i === 0 ? "row-span-2 col-span-2" : "";
             return (
               <motion.button
                 key={i}
