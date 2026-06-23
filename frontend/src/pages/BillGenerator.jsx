@@ -16,7 +16,7 @@ const newLine = () => ({
   qty: 1,
 });
 
-export default function BillGenerator() {
+export default function BillGenerator({ embedded = false }) {
   const [mode, setMode] = useState("wholesale"); // 'wholesale' | 'retail'
   const [client, setClient] = useState({ name: "", business: "", phone: "", invoiceNo: `BFP-${Date.now().toString().slice(-6)}` });
   const [lines, setLines] = useState([newLine()]);
@@ -146,8 +146,8 @@ export default function BillGenerator() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-24 bg-[#0A0908] grain">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <div className={embedded ? "p-6 md:p-8" : "min-h-screen pt-28 pb-24 bg-[#0A0908] grain"}>
+      <div className={embedded ? "" : "max-w-7xl mx-auto px-6 md:px-12"}>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
             <div className="flex items-center gap-3 mb-5">

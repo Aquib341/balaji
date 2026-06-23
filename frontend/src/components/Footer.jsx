@@ -42,7 +42,7 @@ export const Footer = () => {
             <li><Link to="/about" className="text-[#D6CFC7] hover:text-[#FDFBF7]">About</Link></li>
             <li><Link to="/products" className="text-[#D6CFC7] hover:text-[#FDFBF7]">Products</Link></li>
             <li><Link to="/gallery" className="text-[#D6CFC7] hover:text-[#FDFBF7]">Production</Link></li>
-            <li><Link to="/bill-generator" className="text-[#D6CFC7] hover:text-[#FDFBF7]">Bill Generator</Link></li>
+            <li><Link to="/order" className="text-[#D6CFC7] hover:text-[#FDFBF7]">Place Order</Link></li>
             <li><Link to="/contact" className="text-[#D6CFC7] hover:text-[#FDFBF7]">Bulk Orders</Link></li>
           </ul>
         </div>

@@ -60,12 +60,10 @@ export const Hero = () => {
       <div className="absolute inset-0 hero-overlay" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/90 via-transparent to-[#0A0908]" />
 
-      {/* Floating packs */}
-      <div className="absolute inset-0 hidden md:block">
-        <FloatingPack src={PACK_IMAGES.khattaMeethaGreen} x="6%" y="22%" depth={1.4} rotate={-12} mx={sx} my={sy} />
-        <FloatingPack src={PACK_IMAGES.specialJhal} x="78%" y="14%" depth={1.8} rotate={9} mx={sx} my={sy} />
-        <FloatingPack src={PACK_IMAGES.khattaMeethaBlue} x="82%" y="62%" depth={1.1} rotate={-6} mx={sx} my={sy} />
-        <FloatingPack src={PACK_IMAGES.khattaMeethaSmall} x="3%" y="68%" depth={0.9} rotate={14} mx={sx} my={sy} className="hidden lg:block" />
+      {/* Subtle ambient glows in place of floating packs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-0 w-96 h-96 rounded-full blur-3xl opacity-30" style={{ background: "radial-gradient(circle, #DC2626 0%, transparent 70%)" }} />
+        <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full blur-3xl opacity-25" style={{ background: "radial-gradient(circle, #F59E0B 0%, transparent 70%)" }} />
       </div>
 
       {/* Content */}
@@ -118,8 +116,8 @@ export const Hero = () => {
           <Link to="/products" data-testid="hero-cta-products" className="btn-primary inline-flex items-center gap-2">
             Explore Catalog <ArrowRight className="w-4 h-4" />
           </Link>
-          <Link to="/bill-generator" data-testid="hero-cta-bill" className="btn-ghost inline-flex items-center gap-2">
-            Open Bill Generator
+          <Link to="/order" data-testid="hero-cta-order" className="btn-ghost inline-flex items-center gap-2">
+            Place an Order
           </Link>
         </motion.div>
 
